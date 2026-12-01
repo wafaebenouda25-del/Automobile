@@ -9,10 +9,11 @@
 5. [Technologies et bibliothèques](#5-technologies-et-bibliothèques)
 6. [Méthodologie](#6-méthodologie)
 7. [Résultats principaux](#7-résultats-principaux)
-8. [Limites et pistes d'amélioration](#8-limites-et-pistes-damélioration)
-9. [Structure du projet](#9-structure-du-projet)
-10. [Exécution du projet](#10-exécution-du-projet)
-11. [Conclusion](#11-conclusion)
+8. [Visualisations clés](#8-visualisations-clés)
+9. [Limites et pistes d'amélioration](#9-limites-et-pistes-damélioration)
+10. [Structure du projet](#10-structure-du-projet)
+11. [Exécution du projet](#11-exécution-du-projet)
+12. [Conclusion](#12-conclusion)
 
 ---
 
@@ -123,14 +124,32 @@ Les performances sont évaluées à l'aide de deux indicateurs :
 | Régression linéaire | 0,63 | ≈ 110 227 |
 | Random Forest | 0,61 | ≈ 108 873 |
 
-## 8. Limites et pistes d'amélioration
+## 8. Visualisations clés
+
+### 8.1. Distribution des prix de vente
+![Distribution des prix](images/distribution_prix.png)
+*La distribution initiale présente une forte asymétrie à droite (médiane à 330 000), corrigée par la transformation logarithmique.*
+
+### 8.2. Comparaison des prix selon le carburant et l'âge
+![Prix par carburant et âge](images/carburant_age.png)
+*À ancienneté équivalente, les véhicules diesel affichent des prix nettement supérieurs aux modèles essence (+36,1 % en moyenne).*
+
+### 8.3. Importance des variables et corrélations
+![Importance des variables](images/importance_variables.png)
+*L'ancienneté du véhicule constitue le facteur le plus déterminant (49,7 %), suivie de la marque (21,0 %) et du kilométrage (19,2 %).*
+
+### 8.4. Performance des modèles de prédiction
+![Prédictions vs Valeurs réelles](images/predictions_modele.png)
+*Comparaison entre les prix réels et les prix prédits sur l'ensemble de test (R² ≈ 0,63).*
+
+## 9. Limites et pistes d'amélioration
 
 - Variables déterminantes absentes (état du véhicule, puissance, localisation).
 - Carburants CNG, LPG et Electric très peu représentés (moins de 2 %) : conclusions peu fiables.
 - Le filtrage IQR retire les véhicules les plus chers, ce qui limite la portée du modèle sur le haut de gamme.
 - Pistes : exploiter `seller_type`, `transmission` et `owner`, régler les hyperparamètres par validation croisée, tester le Gradient Boosting.
 
-## 9. Structure du projet
+## 10. Structure du projet
 
 ```text
 Automobile/
@@ -138,29 +157,13 @@ Automobile/
 ├── archive/
 │   └── CAR DETAILS FROM CAR DEKHO.csv
 │
+├── images/
+│   ├── distribution_prix.png
+│   ├── carburant_age.png
+│   ├── importance_variables.png
+│   └── predictions_modele.png
+│
 ├── car_details.ipynb
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-```
-
-## 10. Exécution du projet
-
-```bash
-git clone https://github.com/wafaebenouda25-del/Automobile.git
-cd Automobile
-pip install -r requirements.txt
-jupyter notebook car_details.ipynb
-```
-
-Vérifiez que le fichier CSV se trouve dans le dossier `archive/`, puis exécutez les cellules du notebook dans l'ordre.
-
-## 11. Conclusion
-
-Ce projet permet de mettre en pratique les principales étapes d'un processus d'analyse de données, depuis l'exploration et le nettoyage jusqu'à la visualisation et la modélisation prédictive.
-
-L'âge est le principal déterminant du prix des véhicules d'occasion, devant la marque et le kilométrage. Les deux modèles testés expliquent environ 62 % de la variance du prix, avec une erreur absolue moyenne d'environ 110 000.
-
----
-
-_Projet académique — Analyse de données et visualisation par Python_
