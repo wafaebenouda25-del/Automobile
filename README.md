@@ -127,20 +127,24 @@ Les performances sont évaluées à l'aide de deux indicateurs :
 ## 8. Visualisations clés
 
 ### 8.1. Distribution des prix de vente
-![Distribution des prix](images/distribution_prix.png)
+![Distribution des prix](figures/01_distribution_prix.png)
 *La distribution initiale présente une forte asymétrie à droite (médiane à 330 000), corrigée par la transformation logarithmique.*
 
-### 8.2. Comparaison des prix selon le carburant et l'âge
-![Prix par carburant et âge](images/carburant_age.png)
+### 8.2. Matrice de corrélation des variables
+![Matrice de corrélation](figures/02_matrice_correlation.png)
+*L'ancienneté du véhicule présente la corrélation la plus forte avec le prix de vente (Spearman = −0,71).*
+
+### 8.3. Importance des variables (Random Forest)
+![Importance des variables](figures/03_importance_variables.png)
+*L'âge est le facteur le plus déterminant (49,7 %), suivi de la marque (21,0 %) et du kilométrage (19,2 %).*
+
+### 8.4. Comparaison des prix selon l'âge et le carburant
+![Prix par âge et carburant](figures/04_prix_age_carburant.png)
 *À ancienneté équivalente, les véhicules diesel affichent des prix nettement supérieurs aux modèles essence (+36,1 % en moyenne).*
 
-### 8.3. Importance des variables et corrélations
-![Importance des variables](images/importance_variables.png)
-*L'ancienneté du véhicule constitue le facteur le plus déterminant (49,7 %), suivie de la marque (21,0 %) et du kilométrage (19,2 %).*
-
-### 8.4. Performance des modèles de prédiction
-![Prédictions vs Valeurs réelles](images/predictions_modele.png)
-*Comparaison entre les prix réels et les prix prédits sur l'ensemble de test (R² ≈ 0,63).*
+### 8.5. Évolution du prix selon le kilométrage
+![Prix selon le kilométrage](figures/05_prix_kilometrage.png)
+*La dépréciation progressive du prix de vente en fonction du kilométrage parcouru.*
 
 ## 9. Limites et pistes d'amélioration
 
@@ -157,11 +161,12 @@ Automobile/
 ├── archive/
 │   └── CAR DETAILS FROM CAR DEKHO.csv
 │
-├── images/
-│   ├── distribution_prix.png
-│   ├── carburant_age.png
-│   ├── importance_variables.png
-│   └── predictions_modele.png
+├── figures/
+│   ├── 01_distribution_prix.png
+│   ├── 02_matrice_correlation.png
+│   ├── 03_importance_variables.png
+│   ├── 04_prix_age_carburant.png
+│   └── 05_prix_kilometrage.png
 │
 ├── car_details.ipynb
 ├── requirements.txt
